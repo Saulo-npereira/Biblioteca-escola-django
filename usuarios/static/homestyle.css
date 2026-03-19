@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* título */
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    color: #333;
+}
+
+/* form */
+form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px auto;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 200px;
+}
+
+input[type="submit"] {
+    padding: 10px 15px;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+/* mensagem */
+#message {
+    text-align: center;
+    color: rgb(0, 0, 0);
+}
+
+/* card do livro */
+.livro {
+    background-color: white;
+    width: 60%;
+    margin: 10px auto;
+    padding: 12px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* botão emprestar */
+.livro a {
+    text-decoration: none;
+    background-color: #2ecc71;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+/* status emprestado */
+.livro span:last-child {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.livro .devolver {
+    text-decoration: none;
+    background-color: #2e72cc;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+}

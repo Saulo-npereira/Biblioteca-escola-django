@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor</title>
+    <link rel="stylesheet" href="{% static 'homeprofessorstyle.css' %}">
+</head>
+<body>
+
+    <h1>Bem vindo professor {{request.user}}</h1>
+
+    <form action="" method="post"> {% csrf_token %}
+        <input type="text" name="nome" placeholder="Digite o nome do livro...">
+        <input type="text" name="autor" placeholder="Digite o nome do autor(a)...">
+        <input type="submit" value="Procurar livro">
+    </form>
+
+    <a class="add-btn" href="{% url 'usuarios:addlivro' %}">Adicionar livro</a>
+
+    <div class="lista-livros">
+        {% for livro in livros %}
+            <div class="livro">
+                <span>{{livro.nome}} - {{livro.autor}}</span>
+                <a class="delete-btn" href="{% url 'usuarios:deletarlivro' livro.id %}">
+                    Deletar
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

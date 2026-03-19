@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'homestyle.css' %}?v=10">
+</head>
+<body>
+    <h1>Bem vindo {{request.user}}</h1>
+    <form action="" method="post"> {% csrf_token %}
+         <input type="text" name="nome" placeholder="Digite o nome do livro...">
+         <input type="text" name="autor" placeholder="Digite o nome do autor(a)...">
+         <input type="submit" value="Proucurar livro">
+    </form>
+    {% if messages %}
+    {% for message in messages %}
+        <p id="message">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+    {% for livro in livros %}
+<div class="livro">
+    <span>{{livro.nome}} - {{livro.autor}}</span>
+
+    {% if livro.peguei %}
+        <a href="{% url 'usuarios:devolver' livro.id %}" class="devolver">
+            Devolver
+        </a>
+
+    {% elif livro.emprestado %}
+        <span>📕 Emprestado</span>
+
+    {% else %}
+        <a href="{% url 'usuarios:emprestar' livro.id %}">
+            Emprestar
+        </a>
+    {% endif %}
+
+</div>
+{% endfor %}
+</body>
+</html>

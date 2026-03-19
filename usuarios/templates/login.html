@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'loginstyle.css' %}">
+</head>
+<body>
+    <a href="{% url 'usuarios:cadastrar' %}">Cadastre-se</a>
+    <h1>Login</h1>
+    <form action="" method="post"> {% csrf_token %}
+        <input type="text" name="nome" placeholder="Digite seu nome...">
+        <input type="password" name="senha" placeholder="Digite sua senha...">
+        <input type="submit" value="Entrar">
+    </form>
+</body>
+</html>

@@ -13,6 +13,9 @@
          <input type="text" name="nome" placeholder="Digite o nome do livro...">
          <input type="text" name="autor" placeholder="Digite o nome do autor(a)...">
          <input type="submit" value="Proucurar livro">
+         <a href="{% url 'usuarios:favoritados' %}" class="btn-favoritos">
+    ⭐ Favoritados
+</a>
     </form>
     {% if messages %}
     {% for message in messages %}
@@ -22,6 +25,12 @@
     {% for livro in livros %}
 <div class="livro">
     <span>{{livro.nome}} - {{livro.autor}}</span>
+    {% if livro.favoritado %}
+        <a href="{% url 'usuarios:favoritar' livro.id %}">Desfavoritar</a>
+        
+    {% else %}
+        <a href="{% url 'usuarios:favoritar' livro.id %}">⭐Favoritar</a>
+    {% endif %}
 
     {% if livro.peguei %}
         <a href="{% url 'usuarios:devolver' livro.id %}" class="devolver">

@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Livro, Emprestimo
+from .models import Livro, Emprestimo, Favoritar
 from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.decorators import login_required
@@ -65,6 +65,12 @@ def home(request):
                 devolvido=False
                 ).exists()
 
+            for livro in livros:
+                livro.favoritado = Favoritar.objects.filter(
+                    favoritado=livro,
+                    favoritou=request.user,
+                ).exists()
+
         return render(request, 'homepage.html', {'livros': livros})
 
     livros = Livro.objects.all()
@@ -73,6 +79,11 @@ def home(request):
             livro=livro,
             usuario=request.user,
             devolvido=False
+        ).exists()
+    for livro in livros:
+        livro.favoritado = Favoritar.objects.filter(
+            favoritado=livro,
+            favoritou=request.user,
         ).exists()
 
     return render(request, 'homepage.html', {'livros': livros})
@@ -152,5 +163,20 @@ def devolver_livro(request, livro_id):
     emprestimo.save()
 
     return redirect('usuarios:homepage')
+
+
+def favoritar(request, livro_id):
+    livro = get_object_or_404(Livro, id=livro_id)
+    favoritado = Favoritar.objects.filter(favoritou=request.user, favoritado=livro)
+    if favoritado.exists():
+        favoritado.delete()
+        return redirect('usuarios:homepage')
+    Favoritar.objects.create(favoritou=request.user, favoritado=livro)
+
+    return redirect('usuarios:homepage')
+
+def favoritados(request):
+    livros_favoritados = Favoritar.objects.filter( favoritou=request.user).select_related('favoritado')
+    return render(request, 'favoritados.html', {'livros': livros_favoritados})
 
 # Create your views here.

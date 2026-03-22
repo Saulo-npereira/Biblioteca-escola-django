@@ -1,0 +1,120 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0f172a; /* azul escuro */
+    color: #f1f5f9;
+    padding: 30px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+/* Mensagens */
+#message {
+    background-color: #22c55e;
+    color: #022c22;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Card do livro */
+.livro {
+    background-color: #1e293b;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+/* Hover bonito */
+.livro:hover {
+    transform: scale(1.02);
+    background-color: #334155;
+}
+
+/* Texto do livro */
+.livro span {
+    font-size: 16px;
+}
+
+/* Links (botões) */
+.livro a {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+/* Botão favoritar */
+.livro a[href*="favoritar"] {
+    background-color: #facc15;
+    color: #000;
+}
+
+.livro a[href*="favoritar"]:hover {
+    background-color: #eab308;
+}
+
+/* Botão devolver */
+.devolver {
+    background-color: #ef4444;
+    color: white;
+}
+
+.devolver:hover {
+    background-color: #dc2626;
+}
+
+/* Botão emprestar */
+.livro a[href*="emprestar"] {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.livro a[href*="emprestar"]:hover {
+    background-color: #2563eb;
+}
+
+/* Status emprestado */
+.livro span:last-child {
+    font-size: 14px;
+    color: #f87171;
+}
+
+/* Botão voltar */
+/* Botão voltar */
+.btn-voltar {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    text-decoration: none;
+    background-color: #22c55e;
+    color: #022c22;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-voltar:hover {
+    background-color: #16a34a;
+    transform: scale(1.05);
+}

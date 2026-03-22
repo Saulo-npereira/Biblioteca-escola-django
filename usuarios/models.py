@@ -34,4 +34,12 @@ class Emprestimo(models.Model):
 
     def __str__(self):
         return f'{self.usuario} pegou {self.livro}'
+
+class Favoritar(models.Model):
+    favoritado = models.ForeignKey(Livro, on_delete=models.CASCADE)
+    favoritou = models.ForeignKey(User, on_delete=models.CASCADE)
+
+
+    def __str__(self):
+        return f'{self.favoritou} favoritou o livro {self.favoritado}'
 # Create your models here.

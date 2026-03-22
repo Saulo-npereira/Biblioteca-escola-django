@@ -12,4 +12,7 @@ urlpatterns = [
     path('deletar_livro/<int:livro_id>/', views.deletar_livro, name='deletarlivro'),
     path('emprestar_livro/<int:livro_id>/', views.emprestar_livro, name='emprestar'),
     path('devolver_livro/<int:livro_id>/', views.devolver_livro, name='devolver'),
+    path('favoritar_livro/<int:livro_id>/', views.favoritar, name='favoritar'),
+    path('favoritados/', views.favoritados, name='favoritados'),
+    
 ]
